@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie Jar - Test Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+    }
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      margin: 10px 10px 10px 0;
+    }
+    button:hover {
+      background: #5568d3;
+    }
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #2c3e50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    }
+    .cookie-banner button {
+      margin: 0 10px;
+    }
+    .info-box {
+      background: #e3f2fd;
+      border-left: 4px solid #2196F3;
+      padding: 15px;
+      margin: 20px 0;
+    }
+    .cookie-list {
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 4px;
+      margin: 20px 0;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .cookie-item {
+      padding: 8px;
+      margin: 5px 0;
+      background: white;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Cookie Jar - Test Page</h1>
+
+    <div class="info-box">
+      <strong>Testing Instructions:</strong>
+      <ol>
+        <li>Make sure the Cookie Jar extension is installed</li>
+        <li>Click the buttons below to set different types of cookies</li>
+        <li>Click the extension icon to analyze the cookies</li>
+        <li>Check if the privacy score and categories match the cookies set</li>
+      </ol>
+    </div>
+
+    <h2>Set Test Cookies</h2>
+    <button onclick="setTrackingCookies()">Set Tracking Cookies (High Risk)</button>
+    <button onclick="setSocialCookies()">Set Social Media Cookies</button>
+    <button onclick="setAnalyticsCookies()">Set Analytics Cookies</button>
+    <button onclick="setFunctionalCookies()">Set Functional Cookies</button>
+    <button onclick="setAuthCookies()">Set Auth Cookies</button>
+    <button onclick="setAllCookies()">Set All Cookie Types</button>
+    <button onclick="clearAllCookies()" style="background: #e74c3c;">Clear All Cookies</button>
+
+    <h2>Current Cookies</h2>
+    <div id="cookieList" class="cookie-list">
+      <em>No cookies set yet. Click a button above to set test cookies.</em>
+    </div>
+
+    <div class="info-box" style="background: #fff3e0; border-left-color: #ff9800;">
+      <strong>Note:</strong> After setting cookies, click the Cookie Jar extension icon to see the analysis. The extension should categorize these test cookies and calculate a privacy score.
+    </div>
+  </div>
+
+  <div class="cookie-banner" id="cookieBanner">
+    <p>
+      <strong>We use cookies to improve your experience.</strong><br>
+      This website uses cookies for analytics, advertising, and personalization.
+    </p>
+    <button onclick="acceptCookies()">Accept All</button>
+    <button onclick="rejectCookies()" style="background: #95a5a6;">Reject All</button>
+    <button onclick="hideBanner()" style="background: #34495e;">Close</button>
+  </div>
+
+  <script>
+    // Set different types of cookies for testing
+    function setCookie(name, value, days) {
+      const d = new Date();
+      d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+      const expires = "expires=" + d.toUTCString();
+      document.cookie = name + "=" + value + ";" + expires + ";path=/;SameSite=Lax";
+    }
+
+    function setTrackingCookies() {
+      // Simulate tracking/advertising cookies
+      setCookie('_ga', 'GA1.2.1234567890.1234567890', 730);
+      setCookie('_gid', 'GA1.2.0987654321.0987654321', 1);
+      setCookie('_gat', 'GA1.2.tracker', 1);
+      setCookie('_fbp', 'fb.1.1234567890123.1234567890', 90);
+      setCookie('_fbc', 'fb.1.1234567890123.AbCdEfGhIj', 90);
+      setCookie('ads_tracker', 'ad_123456', 365);
+      setCookie('doubleclick_id', 'dc_abcdef', 365);
+      updateCookieList();
+      alert('Tracking cookies set! These should trigger a LOW privacy score (high risk).');
+    }
+
+    function setSocialCookies() {
+      // Simulate social media cookies
+      setCookie('facebook_session', 'fb_sess_123', 365);
+      setCookie('twitter_id', 'tw_456', 365);
+      setCookie('linkedin_session', 'li_789', 365);
+      updateCookieList();
+      alert('Social media cookies set! These are medium-high risk.');
+    }
+
+    function setAnalyticsCookies() {
+      // Simulate analytics cookies
+      setCookie('analytics_session', 'analytics_abc', 365);
+      setCookie('visitor_id', 'visitor_12345', 365);
+      setCookie('utm_source', 'google', 30);
+      setCookie('utm_campaign', 'summer_sale', 30);
+      updateCookieList();
+      alert('Analytics cookies set! These are medium risk.');
+    }
+
+    function setFunctionalCookies() {
+      // Simulate functional cookies
+      setCookie('user_pref_theme', 'dark', 365);
+      setCookie('user_pref_language', 'en', 365);
+      setCookie('settings_currency', 'USD', 365);
+      updateCookieList();
+      alert('Functional cookies set! These are low-medium risk.');
+    }
+
+    function setAuthCookies() {
+      // Simulate authentication cookies
+      setCookie('session_id', 'sess_xyz789', 1);
+      setCookie('auth_token', 'token_abc123', 1);
+      setCookie('csrf_token', 'csrf_def456', 1);
+      updateCookieList();
+      alert('Authentication cookies set! These are low risk.');
+    }
+
+    function setAllCookies() {
+      setTrackingCookies();
+      setSocialCookies();
+      setAnalyticsCookies();
+      setFunctionalCookies();
+      setAuthCookies();
+      alert('All cookie types set! This should trigger a VERY LOW privacy score.');
+    }
+
+    function clearAllCookies() {
+      const cookies = document.cookie.split(";");
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i];
+        const eqPos = cookie.indexOf("=");
+        const name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;
+        document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
+      }
+      updateCookieList();
+      alert('All cookies cleared!');
+    }
+
+    function updateCookieList() {
+      const cookieList = document.getElementById('cookieList');
+      const cookies = document.cookie.split(';').filter(c => c.trim() !== '');
+
+      if (cookies.length === 0) {
+        cookieList.innerHTML = '<em>No cookies set yet. Click a button above to set test cookies.</em>';
+      } else {
+        cookieList.innerHTML = cookies.map(cookie => {
+          const [name, value] = cookie.trim().split('=');
+          return `<div class="cookie-item"><strong>${name}:</strong> ${value}</div>`;
+        }).join('');
+      }
+    }
+
+    function acceptCookies() {
+      setCookie('cookie_consent', 'accepted', 365);
+      setAllCookies();
+      hideBanner();
+      alert('Cookies accepted! All tracking enabled. Check the extension analysis.');
+    }
+
+    function rejectCookies() {
+      setCookie('cookie_consent', 'rejected', 365);
+      clearAllCookies();
+      setCookie('cookie_consent', 'rejected', 365);
+      hideBanner();
+      alert('Cookies rejected! Only consent cookie set.');
+    }
+
+    function hideBanner() {
+      document.getElementById('cookieBanner').style.display = 'none';
+    }
+
+    // Update cookie list on page load
+    updateCookieList();
+  </script>
+</body>
+</html>

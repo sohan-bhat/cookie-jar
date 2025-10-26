@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Icons</title>
+</head>
+<body>
+    <canvas id="canvas16" width="16" height="16"></canvas>
+    <canvas id="canvas48" width="48" height="48"></canvas>
+    <canvas id="canvas128" width="128" height="128"></canvas>
+
+    <script>
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            const scale = size / 128;
+
+            // Background
+            ctx.fillStyle = '#4B5563';
+            ctx.fillRect(0, 0, size, size);
+
+            // Jar body (simple rectangle with rounded top)
+            ctx.fillStyle = '#E5E7EB';
+            ctx.beginPath();
+            ctx.moveTo(30 * scale, 50 * scale);
+            ctx.lineTo(30 * scale, 100 * scale);
+            ctx.lineTo(98 * scale, 100 * scale);
+            ctx.lineTo(98 * scale, 50 * scale);
+            ctx.arc(64 * scale, 50 * scale, 34 * scale, 0, Math.PI, true);
+            ctx.closePath();
+            ctx.fill();
+
+            // Jar lid
+            ctx.fillStyle = '#9CA3AF';
+            ctx.fillRect(25 * scale, 40 * scale, 78 * scale, 12 * scale);
+
+            // Lid handle
+            ctx.fillStyle = '#6B7280';
+            ctx.beginPath();
+            ctx.arc(64 * scale, 40 * scale, 8 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Cookie shapes inside jar (simple circles)
+            ctx.fillStyle = '#92400E';
+            ctx.beginPath();
+            ctx.arc(45 * scale, 75 * scale, 8 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(64 * scale, 80 * scale, 8 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(83 * scale, 75 * scale, 8 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Cookie details (chocolate chips)
+            ctx.fillStyle = '#451A03';
+            ctx.beginPath();
+            ctx.arc(45 * scale, 75 * scale, 2 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(64 * scale, 80 * scale, 2 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(83 * scale, 75 * scale, 2 * scale, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Draw icons
+        drawIcon(document.getElementById('canvas16'), 16);
+        drawIcon(document.getElementById('canvas48'), 48);
+        drawIcon(document.getElementById('canvas128'), 128);
+
+        // Function to download canvas as PNG
+        function downloadCanvas(canvas, filename) {
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+        }
+
+        // Auto-download after a moment
+        setTimeout(() => {
+            downloadCanvas(document.getElementById('canvas16'), 'icon16.png');
+            setTimeout(() => {
+                downloadCanvas(document.getElementById('canvas48'), 'icon48.png');
+                setTimeout(() => {
+                    downloadCanvas(document.getElementById('canvas128'), 'icon128.png');
+                }, 500);
+            }, 500);
+        }, 500);
+    </script>
+</body>
+</html>
