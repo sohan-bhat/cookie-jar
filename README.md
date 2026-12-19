@@ -233,3 +233,5 @@ Potential features for future versions:
 - Historical tracking of site privacy scores
 - Comparison with other popular sites
 - Machine learning for better categorization
+
+Built by [Sohan Bhat](https://sohanbhat.me/).
